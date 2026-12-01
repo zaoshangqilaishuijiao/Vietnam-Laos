@@ -87,10 +87,10 @@
 .visual-bk[data-travel-view=travel][data-bk-nearby=true] .bk-trip-panel [data-day-panel]{display:none}
 .visual-bk[data-travel-view=travel][data-bk-nearby=true] [data-travel-directory-open]{display:none}
 .visual-bk[data-travel-view=travel][data-bk-nearby=true] .nearby-day-card{background:var(--guide-surface);border-radius:18px;box-shadow:0 1px 2px rgb(0 0 0/.08)}
-.visual-bk[data-travel-view=travel] [data-guide-floating-tools]{right:76px!important;bottom:max(24px,env(safe-area-inset-bottom))!important}
+.visual-bk[data-travel-view=travel] [data-guide-floating-tools]{right:max(76px,env(safe-area-inset-right))!important;bottom:max(24px,env(safe-area-inset-bottom))!important}
 .visual-bk[data-travel-view=travel][data-bk-sidebar-collapsed=true] .bk-trip-panel{display:none!important}
 body[data-bk-sidebar-collapsed=true] .guide-floating-toggle::after{content:'☷';position:absolute;top:2px;right:0;width:22px;height:22px;display:grid;place-items:center;border-radius:50%;background:var(--guide-action);color:var(--guide-on-dark);font:700 13px/1 system-ui;border:2px solid var(--guide-on-dark)}
-@media(max-width:959px){.visual-bk[data-travel-view=travel] [data-guide-floating-tools]{right:96px!important;bottom:max(24px,env(safe-area-inset-bottom))!important}}
+@media(max-width:959px){.visual-bk[data-travel-view=travel] [data-guide-floating-tools]{right:max(96px,env(safe-area-inset-right))!important;bottom:max(24px,env(safe-area-inset-bottom))!important}}
 .visual-bk:not([data-travel-view=travel]) #nearby-day-panels{display:none}
 .visual-bk[data-travel-view=travel] .bk-trip-panel #nearby-day-panels{position:static;max-height:none;overflow:visible;margin:0}
 .bk-trip-panel .nearby-day-list{grid-template-columns:minmax(0,1fr)}
@@ -228,11 +228,11 @@ body[data-bk-sidebar-collapsed=true] .guide-floating-toggle::after{content:'☷'
  background-attachment:fixed;
 }
 .visual-bk:not([data-travel-view=travel]) :where(.ov-brief,.ov-date-slot [data-day-tab],.ov-map-slot #itinerary-explore,.airport-kit-card,.arrival-app-card,.arrival-form-guide,.bk-ticket,.flight-records,.booking-ledger-card,.recommendation-item,.local-knowledge-card){
- background:var(--bk-panel-glass);
+ background:var(--guide-surface);
  border-color:var(--bk-glass-border);
- -webkit-backdrop-filter:blur(28px) saturate(1.6);
- backdrop-filter:blur(28px) saturate(1.6);
- box-shadow:var(--bk-glass-shadow);
+ -webkit-backdrop-filter:none;
+ backdrop-filter:none;
+ box-shadow:var(--guide-shadow-sm);
 }
 .visual-bk:not([data-travel-view=travel]) .ov-date-slot [data-day-tab][aria-selected=true]{
  background:color-mix(in srgb,var(--guide-action) 82%,transparent);
@@ -259,9 +259,9 @@ body[data-bk-sidebar-collapsed=true] .guide-floating-toggle::after{content:'☷'
  box-shadow:var(--bk-glass-shadow);
 }
 .visual-bk:not([data-travel-view=travel]) :where(.arrival-list > li,.departure-list > li,.guide-weather-card,.checklist-container,.budget-table-wrap,.transport-table-wrap){
- background:var(--bk-panel-glass);
- -webkit-backdrop-filter:blur(28px) saturate(1.6);
- backdrop-filter:blur(28px) saturate(1.6);
+ background:var(--guide-surface);
+ -webkit-backdrop-filter:none;
+ backdrop-filter:none;
  border-color:var(--bk-glass-border);
 }
 .ov-tab-weather{position:absolute;right:16px;bottom:17px;font-size:13px;font-weight:600;line-height:1.4;white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -275,10 +275,10 @@ body[data-bk-sidebar-collapsed=true] .guide-floating-toggle::after{content:'☷'
 }
 
 .visual-bk[data-travel-view=travel] .bk-trip-panel :is(.travel-stop,.nearby-day-card){
- background:var(--bk-panel-glass);
+ background:var(--guide-surface);
  border-color:var(--bk-glass-border);
- -webkit-backdrop-filter:blur(28px) saturate(1.6);
- backdrop-filter:blur(28px) saturate(1.6);
+ -webkit-backdrop-filter:none;
+ backdrop-filter:none;
 }
 
 /* Glass shells need explicit separation; the original flat sections had no margin. */
@@ -293,7 +293,7 @@ body[data-bk-sidebar-collapsed=true] .guide-floating-toggle::after{content:'☷'
 /* Keep module grouping flat; only the section and actual content cards are surfaces. */
 .visual-bk:not([data-travel-view=travel]) #recommendations{margin-top:32px}
 .visual-bk:not([data-travel-view=travel]) #recommendations :is(.recommendation-modules,.recommendation-module,.recommendation-list){background:transparent;border:0;box-shadow:none;backdrop-filter:none;padding-inline:0}
-.visual-bk:not([data-travel-view=travel]) .recommendation-item{background:var(--bk-panel-glass);box-shadow:0 2px 8px rgb(0 0 0/.06);border-color:var(--bk-glass-border)}
+.visual-bk:not([data-travel-view=travel]) .recommendation-item{background:var(--guide-surface);box-shadow:0 2px 8px rgb(0 0 0/.06);border-color:var(--bk-glass-border)}
 @media(max-width:800px){.visual-bk:not([data-travel-view=travel]) #recommendations{margin-top:28px}}
 
 /* A single centered page grid aligns navigation, section shells and inner cards. */
@@ -322,7 +322,7 @@ body[data-bk-sidebar-collapsed=true] .guide-floating-toggle::after{content:'☷'
 /* APP rows share one rounded surface; square child backgrounds must not cover its corners. */
 .visual-bk:not([data-travel-view=travel]) .arrival-app-list{
  border:1px solid var(--bk-glass-border);border-radius:18px;overflow:hidden;
- background:var(--bk-panel-glass);-webkit-backdrop-filter:blur(28px) saturate(1.6);backdrop-filter:blur(28px) saturate(1.6);
+ background:var(--guide-surface);-webkit-backdrop-filter:none;backdrop-filter:none;
  box-shadow:0 2px 8px rgb(0 0 0/.06);
 }
 .visual-bk:not([data-travel-view=travel]) .arrival-app-card{background:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
@@ -372,7 +372,7 @@ body[data-bk-sidebar-collapsed=true] .guide-floating-toggle::after{content:'☷'
 .bk-budget-mobile{display:none}
 @media(max-width:800px){
  .visual-bk #budget .bk-budget-table,.visual-bk #budget > ul{display:none}
- .bk-budget-mobile{display:block;border:1px solid var(--bk-glass-border);border-radius:18px;overflow:hidden;background:var(--bk-panel-glass);backdrop-filter:blur(28px) saturate(1.6);box-shadow:0 2px 8px rgb(0 0 0/.06)}
+ .bk-budget-mobile{display:block;border:1px solid var(--bk-glass-border);border-radius:18px;overflow:hidden;background:var(--guide-surface);backdrop-filter:none;box-shadow:0 2px 8px rgb(0 0 0/.06)}
  .bk-budget-total{padding:16px 14px;border-bottom:1px solid var(--guide-line)}
  .bk-budget-total > div{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
  .bk-budget-total span{font-size:14px;font-weight:650}
