@@ -473,3 +473,28 @@ body[data-bk-sidebar-collapsed=true] .guide-floating-toggle::after{content:'☷'
 @media(min-width:720px) and (max-width:959px) and (orientation:landscape) and (min-height:320px){
  .visual-bk{--bk-panel:clamp(300px,36vw,360px)}
 }
+
+/* Duo-sized landscape: more reading width, quieter type, shared page edges. */
+@media(min-width:720px) and (max-width:1100px) and (orientation:landscape) and (min-height:320px){
+ .visual-bk{--bk-panel:clamp(320px,42vw,400px);--bk-page-gutter:clamp(8px,1.2vw,16px)}
+ .visual-bk[data-travel-view=travel] .bk-trip-panel{border-radius:24px}
+ .visual-bk[data-travel-view=travel] .bk-panel-title{padding:2px 12px 6px}
+ .visual-bk[data-travel-view=travel] .bk-panel-title h3{font-size:18px;line-height:1.35}
+ .visual-bk[data-travel-view=travel] .bk-panel-title small{font-size:11px}
+ .visual-bk[data-travel-view=travel] .bk-panel-header .ov-tab-date,
+ .visual-bk[data-travel-view=travel] .bk-panel-header .bk-tab-date{font-size:15px;gap:4px}
+ .visual-bk[data-travel-view=travel] .bk-panel-header [data-day-tab]{font-size:15px;min-height:44px}
+ .visual-bk[data-travel-view=travel] .bk-panel-controls{gap:6px;padding:0 12px 6px}
+ .visual-bk[data-travel-view=travel] .bk-panel-controls :is(button,.nearby-day-switch){font-size:12px;min-height:44px}
+ .visual-bk[data-travel-view=travel] .bk-panel-controls button{padding:6px 10px}
+ .visual-bk[data-travel-view=travel] .travel-stop header h4,
+ .visual-bk[data-travel-view=travel] .travel-stop header h4>.bk-place-name{font-size:18px;line-height:1.4}
+ .visual-bk[data-travel-view=travel] .travel-stop header>p,
+ .visual-bk[data-travel-view=travel] .travel-stop time{font-size:13px;line-height:1.4}
+ .visual-bk[data-travel-view=travel] .travel-stop-copy{font-size:14px;line-height:1.55}
+ .visual-bk[data-travel-view=travel] .travel-stop-copy p{font-size:14px;line-height:1.55}
+ .visual-bk[data-travel-view=travel] .travel-stop-actions :is(a,button){font-size:13px;min-height:44px}
+ .visual-bk[data-travel-view=travel] .bk-image-card>.bk-image-card-body{padding:10px 12px}
+ .visual-bk:not([data-travel-view=travel]) main>.guide-section,
+ .visual-bk:not([data-travel-view=travel]) [data-guide-module="recommendations"]{padding-inline:clamp(12px,2vw,20px)}
+}
