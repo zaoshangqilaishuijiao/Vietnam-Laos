@@ -1,6 +1,6 @@
 // Preview-only glue; existing gallery/map/menu controllers remain authoritative.
 (() => {
- const desktop=()=>matchMedia('(min-width:960px)').matches;
+ const desktop=()=>matchMedia('(min-width:960px), (min-width:720px) and (orientation:landscape) and (min-height:320px)').matches;
  const shell=document.querySelector('.bk-trip-panel');
  const cow=document.querySelector('[data-guide-floating-toggle]');
  const restoreButton=document.querySelector('[data-bk-panel-restore]');
@@ -202,4 +202,44 @@
 (() => {
  const button=document.querySelector('[data-calendar-export]');
  button?.addEventListener('click',()=>document.dispatchEvent(new CustomEvent('guide:floating-actions-close')));
+})();
+
+// Backport shared 2.72.23 visible-viewport anchoring without replacing guide content.
+(()=>{const root=document;const dock=root.querySelector("[data-guide-floating-tools]");if(!dock)return;
+  // Keep the fixed dock outside filtered/contained content ancestors.
+  const dockParent = dock.parentNode, dockNext = dock.nextSibling;
+  if (dockParent !== root.body) root.body.append(dock);
+  const dockView = root.defaultView || globalThis;
+  const visual = dockView.visualViewport;
+  const requestPosition = dockView.requestAnimationFrame?.bind(dockView) || (fn => dockView.setTimeout(fn,16));
+  const cancelPosition = dockView.cancelAnimationFrame?.bind(dockView) || dockView.clearTimeout.bind(dockView);
+  let positionFrame = 0, bottomAdjust = 0, rightAdjust = 0, positionDestroyed = false;
+  const updateDockPosition = () => {
+    positionFrame = 0;
+    if (positionDestroyed || !visual || root.hidden) return;
+    const rect = dock.getBoundingClientRect();
+    if (!rect.width || !rect.height || !visual.height || !visual.width) return;
+    const style = dockView.getComputedStyle(dock);
+    const baseBottom = (parseFloat(style.bottom) || 0) - bottomAdjust;
+    const baseRight = (parseFloat(style.right) || 0) - rightAdjust;
+    // Rects are measured in layout-viewport coordinates. Correct only the measured
+    // drift from the visible viewport; never add page scroll offsets or guess direction.
+    const bottomError = rect.bottom - ((visual.offsetTop || 0) + visual.height - baseBottom);
+    const rightError = rect.right - ((visual.offsetLeft || 0) + visual.width - baseRight);
+    bottomAdjust += bottomError;
+    rightAdjust += rightError;
+    dock.style.setProperty('--guide-fixed-bottom-adjust', `${bottomAdjust}px`);
+    dock.style.setProperty('--guide-fixed-right-adjust', `${rightAdjust}px`);
+    document.dispatchEvent(new CustomEvent('guide:fixed-dock-position'));
+  };
+  const scheduleDockPosition = () => { if (visual && !positionFrame && !positionDestroyed) positionFrame = requestPosition(updateDockPosition); };
+
+ dockView.addEventListener('scroll',scheduleDockPosition,{passive:true,capture:true});
+ dockView.addEventListener('resize',scheduleDockPosition,{passive:true});
+ dockView.addEventListener('pageshow',scheduleDockPosition);
+ visual?.addEventListener('scroll',scheduleDockPosition,{passive:true});
+ visual?.addEventListener('resize',scheduleDockPosition,{passive:true});
+ const observer=new MutationObserver(scheduleDockPosition);
+ observer.observe(root.body,{attributes:true,attributeFilter:['data-travel-view']});
+ scheduleDockPosition();
 })();

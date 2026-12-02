@@ -87,19 +87,19 @@
 .visual-bk[data-travel-view=travel][data-bk-nearby=true] .bk-trip-panel [data-day-panel]{display:none}
 .visual-bk[data-travel-view=travel][data-bk-nearby=true] [data-travel-directory-open]{display:none}
 .visual-bk[data-travel-view=travel][data-bk-nearby=true] .nearby-day-card{background:var(--guide-surface);border-radius:18px;box-shadow:0 1px 2px rgb(0 0 0/.08)}
-.visual-bk[data-travel-view=travel] [data-guide-floating-tools]{right:max(76px,env(safe-area-inset-right))!important;bottom:max(24px,env(safe-area-inset-bottom))!important}
+.visual-bk[data-travel-view=travel] [data-guide-floating-tools]{right:calc(max(76px,env(safe-area-inset-right)) + var(--guide-fixed-right-adjust,0px))!important;bottom:calc(max(24px,env(safe-area-inset-bottom)) + var(--guide-fixed-bottom-adjust,0px))!important}
 .visual-bk[data-travel-view=travel][data-bk-sidebar-collapsed=true] .bk-trip-panel{display:none!important}
 body[data-bk-sidebar-collapsed=true] .guide-floating-toggle::after{content:'☷';position:absolute;top:2px;right:0;width:22px;height:22px;display:grid;place-items:center;border-radius:50%;background:var(--guide-action);color:var(--guide-on-dark);font:700 13px/1 system-ui;border:2px solid var(--guide-on-dark)}
-@media(max-width:959px){.visual-bk[data-travel-view=travel] [data-guide-floating-tools]{right:max(96px,env(safe-area-inset-right))!important;bottom:max(24px,env(safe-area-inset-bottom))!important}}
+@media(max-width:719px), (min-width:720px) and (max-width:959px) and (orientation:portrait), (min-width:720px) and (max-width:959px) and (max-height:319px){.visual-bk[data-travel-view=travel] [data-guide-floating-tools]{right:calc(max(96px,env(safe-area-inset-right)) + var(--guide-fixed-right-adjust,0px))!important;bottom:calc(max(24px,env(safe-area-inset-bottom)) + var(--guide-fixed-bottom-adjust,0px))!important}}
 .visual-bk:not([data-travel-view=travel]) #nearby-day-panels{display:none}
 .visual-bk[data-travel-view=travel] .bk-trip-panel #nearby-day-panels{position:static;max-height:none;overflow:visible;margin:0}
 .bk-trip-panel .nearby-day-list{grid-template-columns:minmax(0,1fr)}
 .visual-bk[data-travel-view=travel] .bk-trip-panel .nearby-day-panel{padding:0;background:transparent;box-shadow:none;margin:0 0 16px;border-radius:0}
-@media(min-width:960px){
+@media(min-width:960px), (min-width:720px) and (orientation:landscape) and (min-height:320px){
  body.visual-bk[data-travel-view=travel]{overflow:hidden}
  .visual-bk[data-travel-view=travel] main{width:100%;max-width:none;padding:0}
  .visual-bk[data-travel-view=travel] #itinerary{height:100dvh;max-width:none;padding:14px 18px;position:relative;margin:0}
- .visual-bk[data-travel-view=travel] .bk-trip-panel{position:absolute;inset:18px auto 18px 18px;width:var(--bk-panel);z-index:20;display:flex;flex-direction:column;overflow:hidden;min-height:0;border:1px solid var(--bk-glass-border);border-radius:32px;background:var(--bk-panel-glass);-webkit-backdrop-filter:blur(28px) saturate(1.6);backdrop-filter:blur(28px) saturate(1.6);box-shadow:var(--bk-glass-shadow)}
+ .visual-bk[data-travel-view=travel] .bk-trip-panel{position:absolute;inset:max(18px,env(safe-area-inset-top)) auto max(18px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left));width:var(--bk-panel);z-index:20;display:flex;flex-direction:column;overflow:hidden;min-height:0;border:1px solid var(--bk-glass-border);border-radius:32px;background:var(--bk-panel-glass);-webkit-backdrop-filter:blur(28px) saturate(1.6);backdrop-filter:blur(28px) saturate(1.6);box-shadow:var(--bk-glass-shadow)}
  .visual-bk[data-travel-view=travel] .bk-panel-header{flex:none;padding-top:4px;border-bottom:1px solid var(--guide-line)}
  .visual-bk[data-travel-view=travel] .itinerary-date-bar{height:auto;min-height:44px;position:static;width:100%;max-width:none;border:0;border-radius:0;padding:4px 0 4px 12px;background:none;box-shadow:none;z-index:auto;margin:0}
  .visual-bk[data-travel-view=travel] .bk-panel-header .itinerary-day-tabs{margin:0;padding:0;min-height:44px}
@@ -116,12 +116,12 @@ body[data-bk-sidebar-collapsed=true] .guide-floating-toggle::after{content:'☷'
  .visual-bk[data-travel-view=travel] .nearby-day-bar > *{pointer-events:auto;padding:5px 12px;border:1px solid var(--guide-line);border-radius:14px;background:var(--guide-surface);box-shadow:0 4px 12px rgb(0 0 0/.06)}
  .visual-bk[data-travel-view=travel] #nearby-day-panels{position:absolute;left:calc(var(--bk-panel) + 58px);right:20px;bottom:56px;z-index:4;max-height:32vh;overflow:auto;overscroll-behavior:contain}
  .visual-bk[data-travel-view=travel] .nearby-day-panel{margin:0;padding:12px;border-radius:18px;background:var(--guide-surface);box-shadow:0 8px 28px rgb(0 0 0/.12)}
- .visual-bk[data-travel-view=travel] .bk-map-legend{position:absolute;right:22px;top:20px;z-index:4;display:block;padding:8px 13px;border:1px solid var(--bk-glass-border);border-radius:999px;background:var(--bk-glass);-webkit-backdrop-filter:blur(20px) saturate(1.4);backdrop-filter:blur(20px) saturate(1.4);box-shadow:0 8px 24px rgb(0 0 0/.1)}
+ .visual-bk[data-travel-view=travel] .bk-map-legend{position:absolute;right:max(22px,env(safe-area-inset-right));top:max(20px,env(safe-area-inset-top));z-index:4;display:block;padding:8px 13px;border:1px solid var(--bk-glass-border);border-radius:999px;background:var(--bk-glass);-webkit-backdrop-filter:blur(20px) saturate(1.4);backdrop-filter:blur(20px) saturate(1.4);box-shadow:0 8px 24px rgb(0 0 0/.1)}
  .visual-bk[data-travel-view=travel] .bk-preview-label{display:none}
  .visual-bk[data-travel-view=travel] .travel-stop-actions{gap:0 10px;flex-wrap:nowrap;overflow-x:auto}
  .visual-bk[data-travel-view=travel] [data-guide-floating-tools]{z-index:2400}
 }
-@media(max-width:959px){
+@media(max-width:719px), (min-width:720px) and (max-width:959px) and (orientation:portrait), (min-width:720px) and (max-width:959px) and (max-height:319px){
  .bk-overview{grid-template-columns:1fr;border-radius:18px}
  .bk-day-cover{position:static}
  .bk-day-cover > button{position:static;height:auto;aspect-ratio:4/3}
@@ -160,7 +160,7 @@ body[data-bk-sidebar-collapsed=true] .guide-floating-toggle::after{content:'☷'
 .visual-bk .bk-route-entry > .travel-stop{grid-column:2;grid-row:2;min-width:0;margin:0}
 .visual-bk .bk-route-entry > .travel-transfer{grid-column:2;grid-row:1;min-width:0;min-height:48px;padding:0 0 4px;margin:0;align-items:center;gap:6px;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain}
 .bk-route-entry > .travel-transfer > *{flex:none}
-@media(max-width:959px){.bk-route-entry{grid-template-columns:22px minmax(0,1fr);column-gap:6px}.bk-route-entry:before{left:10px}.bk-route-node{width:22px;height:22px;margin-top:17px;font-size:10px}}
+@media(max-width:719px), (min-width:720px) and (max-width:959px) and (orientation:portrait), (min-width:720px) and (max-width:959px) and (max-height:319px){.bk-route-entry{grid-template-columns:22px minmax(0,1fr);column-gap:6px}.bk-route-entry:before{left:10px}.bk-route-node{width:22px;height:22px;margin-top:17px;font-size:10px}}
 
 /* Overview only: a horizontal day strip above one shared map and one compact day plan. */
 .ov-workspace{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(320px,.85fr);gap:20px;align-items:stretch;margin-top:18px}
@@ -302,7 +302,7 @@ body[data-bk-sidebar-collapsed=true] .guide-floating-toggle::after{content:'☷'
 .visual-bk:not([data-travel-view=travel]) .quick-nav{width:calc(min(1440px,100%) - 2 * var(--bk-page-gutter));margin-inline:auto;max-width:none;gap:8px}
 .visual-bk .bk-ticket-section{max-width:none;width:100%;min-width:0}
 .visual-bk .bk-ticket{min-width:0;width:100%}
-@media(min-width:960px){
+@media(min-width:960px), (min-width:720px) and (orientation:landscape) and (min-height:320px){
  .visual-bk:not([data-travel-view=travel]) .quick-nav a{flex:1 0 auto;text-align:center;justify-content:center}
  .visual-bk .bk-ticket-chain{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px;align-items:stretch}
  .visual-bk .bk-ticket-chain > .bk-ticket{margin:0;height:100%;padding:20px 22px}
@@ -315,7 +315,7 @@ body[data-bk-sidebar-collapsed=true] .guide-floating-toggle::after{content:'☷'
  .visual-bk .bk-ticket-foot{gap:10px;align-items:flex-start;font-size:13px}
  .visual-bk .bk-ticket-foot strong{max-width:62%;text-align:right;overflow-wrap:anywhere}
 }
-@media(max-width:959px){
+@media(max-width:719px), (min-width:720px) and (max-width:959px) and (orientation:portrait), (min-width:720px) and (max-width:959px) and (max-height:319px){
  .visual-bk:not([data-travel-view=travel]) .quick-nav a{flex:none}
 }
 
@@ -457,10 +457,19 @@ body[data-bk-sidebar-collapsed=true] .guide-floating-toggle::after{content:'☷'
 @media(max-width:650px){ .flight-records-list { grid-template-columns:minmax(0,1fr); } }
 
 /* Mobile map focus: collapsing the itinerary gives its viewport to the map. */
-@media(max-width:959px){
+@media(max-width:719px), (min-width:720px) and (max-width:959px) and (orientation:portrait), (min-width:720px) and (max-width:959px) and (max-height:319px){
  body.visual-bk[data-travel-view=travel][data-bk-sidebar-collapsed=true]{overflow:hidden}
  body.visual-bk[data-travel-view=travel][data-bk-sidebar-collapsed=true] #itinerary{position:fixed;inset:0;z-index:2000;display:block;width:auto;max-width:none;height:100dvh;min-height:0;margin:0;padding:0;border:0;border-radius:0;box-shadow:none;overflow:hidden;background:var(--guide-page)}
  body.visual-bk[data-travel-view=travel][data-bk-sidebar-collapsed=true] #itinerary-explore{position:absolute;inset:0;display:block;width:100%;height:100%;min-height:0;margin:0;padding:0;border:0;border-radius:0;overflow:hidden}
  body.visual-bk[data-travel-view=travel][data-bk-sidebar-collapsed=true] #itinerary-explore .route-map-wrap{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;padding:0;border:0;border-radius:0}
  body.visual-bk[data-travel-view=travel][data-bk-sidebar-collapsed=true] #route-map{width:100%;height:100%!important;min-height:0!important;border-radius:0}
+}
+
+/* Visible viewport anchoring; movement animation stays inside the toggle. */
+.visual-bk [data-guide-floating-tools]{position:fixed;right:calc(var(--guide-floating-right) + var(--guide-fixed-right-adjust,0px));bottom:calc(var(--guide-floating-bottom) + var(--guide-fixed-bottom-adjust,0px))}
+
+/* Narrow landscape uses CSS viewport width, never the device's physical width.
+   Browser-owned side chrome is already excluded; safe-area insets protect overlays. */
+@media(min-width:720px) and (max-width:959px) and (orientation:landscape) and (min-height:320px){
+ .visual-bk{--bk-panel:clamp(300px,36vw,360px)}
 }

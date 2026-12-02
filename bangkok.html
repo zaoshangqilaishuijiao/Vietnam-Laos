@@ -1773,7 +1773,7 @@ body[data-guide-theme="burgundy"] { --guide-map-candidate: #a67229; }
       global.setTimeout(() => target.classList.remove("is-map-focused"), 1800);
     };
     const map = new maps.Map(root, { center: { lat: 0, lng: 0 }, zoom: 4, styles: quietStyle(), clickableIcons: false, gestureHandling: "cooperative", mapTypeControl: false, streetViewControl: false, fullscreenControl: false });
-    const bkDesktop = () => document.body.dataset.travelView === "travel" && global.matchMedia('(min-width:960px)').matches;
+    const bkDesktop = () => document.body.dataset.travelView === "travel" && global.matchMedia("(min-width:960px), (min-width:720px) and (orientation:landscape) and (min-height:320px)").matches;
     const bkInsets = () => {
       if (!bkDesktop()) return {left:55,right:55,top:55,bottom:55};
       const panel = document.querySelector('.bk-trip-panel').getBoundingClientRect();
