@@ -1,0 +1,23 @@
+{
+  "id": "./?guide=f169a59538a157e53da25e4b",
+  "name": "伦敦圣诞季旅行攻略",
+  "short_name": "英国伦敦攻略",
+  "lang": "zh-CN",
+  "start_url": "./uk.html",
+  "scope": "./",
+  "display": "standalone",
+  "icons": [
+    {
+      "src": "assets/guide-f169a59538a157e53da25e4b-6d55282883f9-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/guide-f169a59538a157e53da25e4b-ff2f5b14059e-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
