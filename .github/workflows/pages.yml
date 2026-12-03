@@ -34,6 +34,8 @@ jobs:
           for source in "${sources[@]}"; do
             node scripts/build-public-guide.js "$source" "_site/$(basename "$source")"
           done
+      - name: Add Vietnam-Laos guide URL
+        run: cp _site/index.html _site/Vietnam-Laos.html
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site
