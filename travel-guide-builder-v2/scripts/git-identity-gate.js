@@ -5,8 +5,10 @@ function verifyGitIdentity(git, commits = []) {
   const check = value => {
     const email = String(value || "").trim().toLowerCase();
     if (!/^[^\s@<>]+@[^\s@<>]+$/.test(email)) throw Error("实际 Git 身份为空或无效");
+    const approved = git("config", "--local", "--get", "travelGuide.publicEmail");
+    if (approved.status !== 0 || email !== approved.stdout.trim().toLowerCase()) throw Error("身份与已确认公开邮箱不一致");
     const domain = email.split("@")[1];
-    if (domains.some(d => domain === d || domain.endsWith("." + d))) throw Error("实际 Git 身份或待推送历史命中禁用域，停止操作");
+    if (/vivo/i.test(email) || domains.some(d => domain === d || domain.endsWith("." + d))) throw Error("实际 Git 身份或待推送历史命中禁用域，停止操作");
   };
   for (const name of ["GIT_AUTHOR_IDENT", "GIT_COMMITTER_IDENT"]) {
     const r = git("var", name);

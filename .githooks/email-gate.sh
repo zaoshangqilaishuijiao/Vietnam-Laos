@@ -19,6 +19,12 @@ email_gate_check_email() {
     *) email_gate_fail "$label 为空或格式无效。" ;;
   esac
 
+  case "$email" in
+    *vivo*) email_gate_fail "$label 包含禁止的组织标识。" ;;
+  esac
+  approved=$(git config --local --get travelGuide.publicEmail 2>/dev/null || true)
+  [ -n "$approved" ] && [ "$email" = "$approved" ] || email_gate_fail "$label 与已确认公开邮箱不一致。"
+
   old_ifs=$IFS
   IFS='
 '
